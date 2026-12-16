@@ -24,6 +24,21 @@ Hasil per seed, skenario, sumber, dan representasi tersimpan di **results/cohort
 - **Ukuran kinerja.** CSV mencatat MAE, tambahan pengurangan MAE ketika sumber disertakan, kontras ablasi per lag, ketepatan pemulihan lag, dan galat lag dalam menit. Lag dipilih jika kontras maksimum positif dan tunggal. Terminal C dan skenario tanpa spillover digunakan sebagai kontrol. Kontras ini mengukur nilai prediktif dalam simulasi.
 - **Batas interpretasi.** Simulator memakai satu keluarga proses sintetis. Fitur operasional per jam dianggap tersedia ketika jam ditutup. Hasil belum mencakup kecocokan pola sensor dan keterlambatan pencatatan pada data terminal aktual.
 
+## Hasil sintetis awal
+
+Dua puluh seed (1–20), masing-masing dengan 1.600 jam, diuji dalam skenario dengan dan tanpa spillover. Tabel ini merangkum terminal sumber A pada skenario dengan spillover.
+
+| Representasi sumber A | Lag benar | Rerata MAE (menit) | Rerata penurunan MAE dari fitur A (menit) |
+|---|---:|---:|---:|
+| Gate-out | 0/20 | 6,709 | 2,085 |
+| Gate-out + truk dalam proses | 0/20 | 6,221 | 2,573 |
+| Rekonstruksi per kohort | 20/20 | 5,572 | 3,223 |
+| Oracle retrospektif | 20/20 | 4,999 | 3,795 |
+
+Untuk rekonstruksi kohort, tambahan prediktif positif terbesar pada seluruh kontrol adalah 0,107 menit. Nilai ini bersifat deskriptif dan belum menjadi ambang pengujian. Pengulangan seed mengukur kestabilan pada desain simulator yang sama.
+
+Ulangi dengan memberikan angka **1 hingga 20** setelah **--seeds**. Lingkungan verifikasi menggunakan Python 3.12.16, NumPy 2.3.5 dan pandas 3.0.1.
+
 ## Eksperimen GBDT pendahuluan
 
 Tiga skrip dari PoC awal dipertahankan sebagai rekam eksperimen. Versi awal memiliki keterbatasan batas waktu informasi pada estimasi durasi dan pengisian awal gate-out. Gunakan eksperimen kohort di atas untuk evaluasi dengan cutoff yang eksplisit.
