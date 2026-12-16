@@ -51,3 +51,14 @@ python experiments/run_twostage_vs_unrestricted.py
 ~~~
 
 Panduan [audit awal data terminal](docs/data-audit.md) menjelaskan skema dan pemeriksaan yang diperlukan sebelum studi kasus.
+
+## Spillover Lab — Research Studio V2
+
+Buka [webapp/](webapp/README.md) untuk demonstrasi interaktif hasil penelitian V2. Mode offline: buka `webapp/index.html`. Mode model Python lokal:
+
+~~~bash
+python -m pip install -r research_v2/requirements.txt
+python webapp/server.py
+~~~
+
+Buka http://127.0.0.1:8765. Data demo sintetis; tidak ada akses data operasional. Kode penelitian V2 tetap pada `research_v2/`.
